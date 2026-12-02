@@ -13,6 +13,7 @@ import SiteFooter from "./components/SiteFooter.jsx";
 import SiteHeader from "./components/SiteHeader.jsx";
 import TermsAndConditions from "./components/TermsAndConditions.jsx";
 import WhatsAppButton from "./components/WhatsAppButton.jsx";
+import ThemeToggle from "./components/ThemeToggle.jsx";
 import { getCookieConsent, saveCookieConsent } from "./lib/cookieConsent.js";
 import { loadGoogleAnalytics, updateAnalyticsConsent } from "./lib/googleAnalytics.js";
 
@@ -32,12 +33,27 @@ function getLegalPage() {
 }
 
 function App() {
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem("nbd-theme");
+    if (savedTheme === "dark" || savedTheme === "light") return savedTheme;
+    return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  });
   const [selectedPackage, setSelectedPackage] = useState("");
   const [selectedPricing, setSelectedPricing] = useState(null);
   const [currencyCode, setCurrencyCode] = useState("USD");
   const [legalPage, setLegalPage] = useState(getLegalPage);
   const [cookieConsent, setCookieConsent] = useState(getCookieConsent);
   const [cookiePreferencesOpen, setCookiePreferencesOpen] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    localStorage.setItem("nbd-theme", theme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      "content",
+      theme === "dark" ? "#111820" : "#15324A",
+    );
+  }, [theme]);
 
   useEffect(() => {
     let wasLegalPage = Boolean(getLegalPage());
@@ -113,6 +129,7 @@ function App() {
         />
         <BackToTopButton />
         <WhatsAppButton />
+        <ThemeToggle theme={theme} onToggle={() => setTheme((current) => current === "dark" ? "light" : "dark")} />
       </>
     );
   }
@@ -150,6 +167,7 @@ function App() {
       />
       <BackToTopButton />
       <WhatsAppButton />
+      <ThemeToggle theme={theme} onToggle={() => setTheme((current) => current === "dark" ? "light" : "dark")} />
     </>
   );
 }

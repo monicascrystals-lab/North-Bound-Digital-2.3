@@ -16,6 +16,21 @@
   --body-font: "Source Sans 3", sans-serif;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --navy: #edf4f7;
+  --slate: #b7c5cf;
+  --teal: #4db7a7;
+  --teal-hover: #65c6b7;
+  --accent-blue: #8fb9ff;
+  --ivory: #18232b;
+  --main-background: #111820;
+  --alternate-background: #18212a;
+  --accent-background: #172a29;
+  --charcoal: #edf4f7;
+  --white: #1b2630;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -875,6 +890,46 @@ h3 {
   height: 20px;
 }
 
+.theme-toggle {
+  position: fixed;
+  z-index: 62;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(148px, calc(148px + env(safe-area-inset-bottom)));
+  display: grid;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 5px 18px rgba(16, 40, 58, 0.24);
+  color: var(--white);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--teal-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(16, 40, 58, 0.32);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+}
+
+.theme-toggle svg {
+  width: 23px;
+  height: 23px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .reveal {
   animation: rise-in 0.8s both;
 }
@@ -1582,6 +1637,37 @@ a:focus-visible {
   line-height: 1.6;
 }
 
+.package-pricing {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 12px 0;
+  border-top: 1px solid rgba(21, 50, 74, 0.12);
+  border-bottom: 1px solid rgba(21, 50, 74, 0.12);
+}
+
+.package-pricing p {
+  min-width: 0;
+  margin: 0;
+  color: var(--navy);
+}
+
+.package-fee-value {
+  display: block;
+  font: 600 clamp(20px, 1.7vw, 27px)/1.1 var(--heading-font);
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.package-fee-label {
+  display: block;
+  margin-top: 5px;
+  color: var(--slate);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
 .package-price {
   margin: 0;
   color: var(--navy);
@@ -1868,6 +1954,20 @@ a:focus-visible {
   margin-top: 18px;
   padding-top: 16px;
   border-top: 1px solid rgba(21, 50, 74, 0.12);
+}
+
+.management-checklist {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 18px;
+}
+
+.subscription-commitment {
+  margin: 18px 0 0;
+  max-width: 760px;
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.65;
 }
 
 .faq-grid {
@@ -2200,6 +2300,14 @@ a:focus-visible {
     padding: 25px 23px 21px;
   }
 
+  .package-fee-value {
+    font-size: 23px;
+  }
+
+  .management-checklist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .package-description {
     margin-bottom: 16px;
   }
@@ -2359,6 +2467,80 @@ a:focus-visible {
   color: var(--white);
   font-size: 28px;
   cursor: pointer;
+}
+
+:root[data-theme="dark"] .site-header,
+:root[data-theme="dark"] .site-header.scrolled {
+  background: #09131f;
+}
+
+:root[data-theme="dark"] .hero {
+  background: #111820;
+}
+
+:root[data-theme="dark"] .hero-orbit,
+:root[data-theme="dark"] .principle-card,
+:root[data-theme="dark"] .service-card,
+:root[data-theme="dark"] .package-card,
+:root[data-theme="dark"] .portfolio-card,
+:root[data-theme="dark"] .pricing-subsections > section,
+:root[data-theme="dark"] .pricing-service-card,
+:root[data-theme="dark"] .faq-item,
+:root[data-theme="dark"] .contact-form,
+:root[data-theme="dark"] .portfolio-modal-content,
+:root[data-theme="dark"] .cookie-consent,
+:root[data-theme="dark"] .cookie-preferences {
+  border-color: rgba(184, 208, 222, 0.18);
+  background: #1b2630;
+  color: var(--charcoal);
+}
+
+:root[data-theme="dark"] .package-card.featured,
+:root[data-theme="dark"] .care-featured {
+  border-color: var(--teal);
+}
+
+:root[data-theme="dark"] .services-cta,
+:root[data-theme="dark"] .custom-quote,
+:root[data-theme="dark"] .care-card,
+:root[data-theme="dark"] .site-footer {
+  background: #15324a;
+}
+
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea {
+  border-color: rgba(184, 208, 222, 0.24);
+  background: #111820;
+  color: var(--charcoal);
+}
+
+:root[data-theme="dark"] .package-pricing,
+:root[data-theme="dark"] .package-pages,
+:root[data-theme="dark"] .pricing-exclusions,
+:root[data-theme="dark"] .faq-item,
+:root[data-theme="dark"] .care-details,
+:root[data-theme="dark"] .service-pricing-options li {
+  border-color: rgba(184, 208, 222, 0.16);
+}
+
+body,
+.site-header,
+.package-card,
+.service-card,
+.principle-card,
+.portfolio-card,
+.pricing-subsections > section,
+.contact-form,
+.cookie-consent,
+.cookie-preferences,
+select,
+input,
+textarea {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
 }
 
 .portfolio-modal-gallery {

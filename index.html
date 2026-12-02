@@ -5,6 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#15324A" />
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem("nbd-theme");
+          var theme = savedTheme === "dark" || savedTheme === "light"
+            ? savedTheme
+            : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = "light";
+          document.documentElement.style.colorScheme = "light";
+        }
+      })();
+    </script>
     <meta
       name="description"
       content="North Bound Digital creates professional, modern websites for small businesses in South Africa. Clear design, responsive builds and practical support to help your business move forward."

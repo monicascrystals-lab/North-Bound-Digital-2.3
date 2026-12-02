@@ -1,7 +1,6 @@
 import ParticleText from './reactbits/ParticleText';
 import { useState } from "react";
 import services from "../data/services.js";
-import { currencies, formatPrice, pricing } from "../data/packages.js";
 import SectionHeading from "./SectionHeading.jsx";
 
 const iconPaths = {
@@ -24,8 +23,6 @@ function ServiceIcon({ name }) {
 
 function ServicesSection({ currencyCode = "USD" }) {
   const [expandedServices, setExpandedServices] = useState([]);
-  const currency =
-    currencies.find((item) => item.code === currencyCode) ?? currencies[0];
 
   function toggleService(title) {
     setExpandedServices((expanded) =>
@@ -96,21 +93,6 @@ function ServicesSection({ currencyCode = "USD" }) {
                             Available separately; no website package required.
                           </span>
                         )}
-                        {service.priceLine && (
-                          <strong>{service.priceLine}</strong>
-                        )}
-                        {service.priceKey === "packages" && (
-                          <p className="service-pricing-note">
-                            Essential {formatPrice(pricing.packages.Essential[currency.code], currency)} ·
-                            {" "}Business {formatPrice(pricing.packages.Business[currency.code], currency)} ·
-                            {" "}Professional {formatPrice(pricing.packages.Professional[currency.code], currency)}
-                          </p>
-                        )}
-                        {service.priceDetails?.map((detail) => (
-                          <p className="service-pricing-note" key={detail}>
-                            {detail}
-                          </p>
-                        ))}
                         {service.packageLink && (
                           <a
                             className="button button-primary service-package-link"
@@ -125,18 +107,7 @@ function ServicesSection({ currencyCode = "USD" }) {
                               <li key={option.name}>
                                 <div className="service-pricing-option">
                                   <span>{option.name}</span>
-                                  <span>
-                                    {option.priceLine ??
-                                      (option.optionalKey
-                                        ? `Starting from ${formatPrice(pricing.optionalServices[option.optionalKey][currency.code], currency)}`
-                                        : option.priceKey
-                                          ? `${option.recurring ? "From" : "Starting from"} ${formatPrice(pricing.monthlyServices[option.priceKey][currency.code], currency)}${option.recurring ? " / month" : ""}`
-                                          : "")}
-                                  </span>
                                 </div>
-                                {option.description && (
-                                  <p>{option.description}</p>
-                                )}
                                 {option.includedItems && (
                                   <ul className="service-pricing-inclusions">
                                     {option.includedItems.map((item) => (
@@ -188,10 +159,6 @@ function ServicesSection({ currencyCode = "USD" }) {
             Discuss Your Project <span aria-hidden="true">→</span>
           </a>
         </div>
-        <p className="services-pricing-disclaimer">
-          Prices shown are starting prices. Final pricing may vary depending on
-          project scope, requirements and third-party costs.
-        </p>
       </div>
     </section>
   );

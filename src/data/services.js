@@ -11,7 +11,6 @@ const services = [
       "SSL, Google Search Console and sitemap setup",
       "Revision rounds and post-launch support included",
     ],
-    priceKey: "packages",
     packageLink: { label: "View Packages", href: "#packages" },
     icon: "layers",
   },
@@ -26,10 +25,6 @@ const services = [
       "Stronger calls-to-action",
       "Performance improvements",
     ],
-    priceDetails: [
-      "Larger redesigns follow Business and Professional package pricing.",
-      "Pricing is confirmed after a scope assessment.",
-    ],
     priceNote:
       "Content supplied by the client. Content migration beyond the agreed pages is quoted separately.",
     icon: "refresh",
@@ -39,7 +34,6 @@ const services = [
     shortDescription:
       "Help search engines find your website and get it connected, secure and live.",
     availableSeparately: true,
-    priceLine: "Included in website development packages",
     priceNote:
       "Already included in all website packages. Domain registration and hosting provider fees are charged separately where applicable.",
     icon: "search",
@@ -52,8 +46,6 @@ const services = [
     pricingOptions: [
       {
         name: "Website Care",
-        priceKey: "care",
-        recurring: true,
         includedItems: [
           "Website backups",
           "Basic technical maintenance",
@@ -66,8 +58,6 @@ const services = [
       },
       {
         name: "Managed Hosting",
-        priceKey: "hosting",
-        recurring: true,
         includedItems: [
           "Website hosting",
           "SSL certificate management",
@@ -88,8 +78,6 @@ const services = [
     pricingOptions: [
       {
         name: "Logo design",
-        optionalKey: "logo",
-        description: "Starting from the central optional-service price.",
         includedItems: [
           "Custom scope and deliverables confirmed by quotation",
           "Website-ready files",

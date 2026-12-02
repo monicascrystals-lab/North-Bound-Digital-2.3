@@ -11,6 +11,9 @@ const packageFormOptions = {
 function PackageCard({ details, currency, onChoose }) {
   const [expanded, setExpanded] = useState(false);
   const detailsId = `features-${details.name.toLowerCase()}`;
+  const prices = details.prices[currency.code];
+  const setupPrice = formatPrice(prices.setup, currency);
+  const monthlyPrice = formatPrice(prices.monthly, currency);
 
   return (
     <article
@@ -19,14 +22,17 @@ function PackageCard({ details, currency, onChoose }) {
       {details.badge && <span className="package-badge">{details.badge}</span>}
       <div className="package-card-content">
         <p className="package-name">{details.name}</p>
+        <div className="package-pricing" aria-label={`${details.name} pricing`}>
+          <p>
+            <span className="package-fee-value">{setupPrice}</span>
+            <span className="package-fee-label"> setup</span>
+          </p>
+          <p>
+            <span className="package-fee-value">{monthlyPrice}</span>
+            <span className="package-fee-label"> / month</span>
+          </p>
+        </div>
         <p className="package-description">{details.description}</p>
-        <p className="package-price">
-          {formatPrice(
-            details.prices[currency.code],
-            currency,
-          )}
-          <span> starting price</span>
-        </p>
         <p className="package-pages">{details.pages}</p>
         <ul className="package-highlights">
           {details.highlights.map((feature) => (
@@ -39,7 +45,7 @@ function PackageCard({ details, currency, onChoose }) {
           onClick={() => onChoose(
             packageFormOptions[details.name],
             details.name,
-            formatPrice(details.prices[currency.code], currency),
+            `${setupPrice} setup | ${monthlyPrice}/month`,
             currency.code,
           )}
         >
@@ -160,85 +166,30 @@ function PackageSection({
           </button>
         </div>
         <div className="pricing-subsections">
-          <section className="optional-services" aria-labelledby="optional-services-title">
-            <p className="section-kicker">Add to your package</p>
-            <h3 id="optional-services-title">Optional Website Services</h3>
-            <div className="pricing-service-grid">
+          <section className="management-inclusions" aria-labelledby="management-inclusions-title">
+            <h3 id="management-inclusions-title">Monthly Website Management Includes</h3>
+            <ul className="check-list management-checklist">
               {[
-                ["Additional website page", "additionalPage", "Starting from"],
-                ["Website copywriting", "copywriting", "Starting from"],
-                ["Logo design", "logo", "Starting from"],
-                ["Booking system integration", "booking", "Starting from"],
-                ["Google Business Profile setup", "googleBusiness", "Starting from"],
-                ["Advanced integrations", null, "Custom quotation"],
-              ].map(([name, key, prefix]) => (
-                <article className="pricing-service-card" key={name}>
-                  <h4>{name}</h4>
-                  <p>
-                    {key
-                      ? `${prefix} ${formatPrice(pricing.optionalServices[key][currency.code], currency)}${key === "copywriting" ? " per page" : ""}`
-                      : prefix}
-                  </p>
-                </article>
+                "Hosting",
+                "SSL security",
+                "Website monitoring",
+                "Technical maintenance",
+                "Backups",
+                "Content updates",
+                "Menu updates",
+                "Special promotions",
+                "Functionality checks",
+                "Technical support",
+                "Domain management",
+              ].map((feature) => (
+                <li key={feature}>{feature}</li>
               ))}
-            </div>
-            <p className="pricing-exclusions">
-              Third-party subscriptions, premium assets, booking software licences
-              and external service fees are excluded unless explicitly included in a quotation.
+            </ul>
+            <p className="subscription-commitment">
+              "All website packages include a minimum 12-month subscription commitment. This covers your website's ongoing hosting, maintenance and management. Cancellation conditions and website ownership arrangements will be clearly explained before your project begins."
             </p>
-          </section>
-
-          <section className="recurring-services" aria-labelledby="recurring-services-title">
-            <p className="section-kicker">Monthly website care</p>
-            <h3 id="recurring-services-title">Recurring Website Services</h3>
-            <p className="recurring-intro">
-              These optional services are billed monthly and are not included in
-              one-time development packages unless explicitly agreed.
-            </p>
-            <div className="pricing-service-grid monthly-grid">
-              <article className="pricing-service-card">
-                <h4>Managed Hosting</h4>
-                <p className="care-price">
-                  From {formatPrice(pricing.monthlyServices.hosting[currency.code], currency)} / month
-                </p>
-                <ul className="check-list compact-list">
-                  <li>Website hosting</li>
-                  <li>SSL certificate management</li>
-                  <li>Basic uptime monitoring</li>
-                  <li>Hosting-related technical support</li>
-                </ul>
-              </article>
-              <article className="pricing-service-card care-featured">
-                <span className="service-recommended">Recommended</span>
-                <h4>Website Care</h4>
-                <p className="care-price">
-                  From {formatPrice(pricing.monthlyServices.care[currency.code], currency)} / month
-                </p>
-                <ul className="check-list compact-list">
-                  <li>Everything in Managed Hosting</li>
-                  <li>Applicable software and security updates</li>
-                  <li>Website backups and recovery support</li>
-                  <li>Routine health checks</li>
-                  <li>Minor content updates within an agreed monthly allowance</li>
-                  <li>Ongoing technical support</li>
-                </ul>
-              </article>
-              <article className="pricing-service-card">
-                <h4>Ongoing SEO</h4>
-                <p className="care-price">
-                  From {formatPrice(pricing.monthlyServices.seo[currency.code], currency)} / month
-                </p>
-                <p>
-                  Ongoing optimisation, technical improvements, content
-                  recommendations and performance monitoring within an agreed scope.
-                  No specific search rankings or results are guaranteed.
-                </p>
-              </article>
-            </div>
             <p className="pricing-exclusions">
-              Support is limited to a reasonable monthly allowance agreed before
-              work begins. Extensive updates, new pages, redesigns and additional
-              functionality are quoted separately. Monthly billing terms apply.
+              Third-party subscriptions, premium assets, booking software licences and external service fees are excluded unless explicitly included in a quotation.
             </p>
           </section>
 
