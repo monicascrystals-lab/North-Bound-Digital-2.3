@@ -99,7 +99,6 @@ function PackageSection({
       <div className="content-width packages-content">
         <SectionHeading
           headingId="packages-title"
-          kicker="Ways to work together"
           title="Website Packages"
           description="Professional website packages designed for businesses at every stage. Choose the option that best fits your needs, or contact me for a custom solution."
         />

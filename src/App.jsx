@@ -51,7 +51,7 @@ function App() {
     localStorage.setItem("nbd-theme", theme);
     document.querySelector('meta[name="theme-color"]')?.setAttribute(
       "content",
-      theme === "dark" ? "#111820" : "#15324A",
+      "#0A122A",
     );
   }, [theme]);
 

@@ -39,7 +39,7 @@ const services = [
     icon: "search",
   },
   {
-    title: "WEBSITE CARE & UPDATES",
+    title: "WEBSITE CARE & HOSTING",
     shortDescription:
       "Keep your website secure, up to date and running smoothly after launch.",
     availableSeparately: true,
@@ -69,6 +69,27 @@ const services = [
     priceNote:
       "Post-launch support in your website package covers technical fixes only. A care plan continues your support after it ends.",
     icon: "support",
+  },
+  {
+    title: "ADDITIONAL SERVICES",
+    shortDescription:
+      "Add useful booking, review and business profile tools to your website.",
+    availableSeparately: true,
+    pricingOptions: [
+      {
+        name: "Popular add-ons",
+        includedItems: [
+          "Online booking setup",
+          "Google reviews display and review link setup",
+          "Google Business Profile setup",
+          "Website copywriting",
+          "Newsletter signup integration",
+        ],
+      },
+    ],
+    priceNote:
+      "Add-on availability and scope are confirmed for your project.",
+    icon: "spark",
   },
   {
     title: "LOGO & BRANDING",

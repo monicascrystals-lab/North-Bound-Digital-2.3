@@ -41,12 +41,11 @@ function ServicesSection({ currencyCode = "USD" }) {
       <div className="content-width">
         <SectionHeading
           headingId="services-title"
-          kicker="What we do"
           title={
   <ParticleText
     text="Our Services"
-    color="#15324A"
-    highlightColor="#2A9D8F"
+    color="currentColor"
+    highlightColor="#A6BFD0"
     intro="gather"
     trigger="mount"
     gatherDuration={1600}
