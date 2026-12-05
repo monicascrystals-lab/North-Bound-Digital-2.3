@@ -199,7 +199,7 @@ function PackageSection({
               {[
                 ["Prices and quotations", "All advertised prices are starting prices. USD is the default; fixed regional prices are available via the currency selector. Final quotations depend on requirements, functionality and complexity."],
                 ["Payment terms", "A 50% deposit is required before development begins. The remaining 50% is payable before public launch."],
-                ["Domains and hosting", "Domain registration and renewal are billed separately. Hosting is separate unless included in a written quotation. SSL/HTTPS setup is included in development packages."],
+                ["Domains and hosting", "Domain registration and renewal fees are billed separately. Website hosting is provided through a monthly Website Care & Hosting retainer, with the fee confirmed in your quotation. Domain connection and SSL/HTTPS setup are included in website packages."],
                 ["Client responsibilities", "Clients provide their own content, branding and images unless additional services are purchased, plus access to domains and relevant third-party services."],
                 ["Revisions and support", "Each package includes its stated revision rounds. Additional revisions and out-of-scope changes are quoted separately. Included support covers defects in the original agreed scope."],
                 ["Ownership and SEO", "After full payment, clients retain ownership of their website and domain, subject to third-party licences. SEO work does not guarantee rankings. Third-party platforms remain subject to their own terms and fees."],

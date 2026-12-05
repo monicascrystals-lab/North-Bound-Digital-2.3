@@ -119,7 +119,7 @@ function ContactSection({
               />
             </label>
             <button className="button button-primary form-submit" type="submit">
-              Send an Enquiry <span aria-hidden="true">→</span>
+              Move North <span aria-hidden="true">→</span>
             </button>
             <p className="form-note">
               This opens your email app so you can review and send your enquiry.
