@@ -22,10 +22,115 @@ function ContactSection({
   currencyCode,
 }) {
   const [formStatus, setFormStatus] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [isCheckingEmail, setIsCheckingEmail] = useState(false);
 
-  function handleSubmit(event) {
+  function validateName(name) {
+    const trimmedName = name.trim();
+    const letterCount = (trimmedName.match(/\p{L}/gu) || []).length;
+    const validCharacters = /^[\p{L}\p{M}][\p{L}\p{M}' .-]*$/u.test(trimmedName);
+
+    if (trimmedName.length < 2 || letterCount < 2 || !validCharacters) {
+      return "Invalid name";
+    }
+
+    return "";
+  }
+
+  function validateEmail(email) {
+    const trimmedEmail = email.trim();
+    if (trimmedEmail.length > 254) return "Invalid email address";
+
+    const parts = trimmedEmail.split("@");
+    if (parts.length !== 2) return "Invalid email address";
+
+    const [localPart, domain] = parts;
+    if (
+      !localPart ||
+      localPart.length > 64 ||
+      localPart.startsWith(".") ||
+      localPart.endsWith(".") ||
+      localPart.includes("..") ||
+      !/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(localPart)
+    ) {
+      return "Invalid email address";
+    }
+
+    const domainLabels = domain.split(".");
+    if (
+      domainLabels.length < 2 ||
+      domainLabels.some((label) =>
+        !/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(label),
+      )
+    ) {
+      return "Invalid email address";
+    }
+
+    return "";
+  }
+
+  async function hasMailServer(email) {
+    const domain = email.trim().split("@")[1];
+    if (!domain) return false;
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 5000);
+
+    try {
+      const mxResponse = await fetch(
+        `https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=MX`,
+        { signal: controller.signal },
+      );
+      if (!mxResponse.ok) return null;
+
+      const mxData = await mxResponse.json();
+      if (mxData.Status === 3) return false;
+      if (mxData.Answer?.length) return true;
+
+      const addressResponse = await fetch(
+        `https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=A`,
+        { signal: controller.signal },
+      );
+      if (!addressResponse.ok) return null;
+
+      const addressData = await addressResponse.json();
+      return addressData.Status !== 3 && Boolean(addressData.Answer?.length);
+    } catch (error) {
+      return null;
+    } finally {
+      window.clearTimeout(timeoutId);
+    }
+  }
+
+  async function handleSubmit(event) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const name = String(formData.get("name") || "");
+    const email = String(formData.get("email") || "");
+    const nameError = validateName(name);
+    const emailFormatError = validateEmail(email);
+
+    if (nameError || emailFormatError) {
+      setFieldErrors({
+        name: nameError,
+        email: emailFormatError,
+      });
+      setFormStatus("");
+      return;
+    }
+
+    setIsCheckingEmail(true);
+    setFieldErrors({});
+    const mailServerAvailable = await hasMailServer(email);
+    setIsCheckingEmail(false);
+
+    if (mailServerAvailable === false) {
+      setFieldErrors({ email: "Email domain does not accept mail" });
+      setFormStatus("");
+      return;
+    }
+
     const subject = `Website enquiry from ${formData.get("name")}`;
     const message = [
       `Name: ${formData.get("name")}`,
@@ -81,7 +186,18 @@ function ContactSection({
                   name="name"
                   placeholder="Name"
                   required
+                  aria-invalid={Boolean(fieldErrors.name)}
+                  aria-describedby={fieldErrors.name ? "name-error" : undefined}
+                  onBlur={(event) => {
+                    const error = validateName(event.currentTarget.value);
+                    setFieldErrors((current) => ({ ...current, name: error }));
+                  }}
                 />
+                {fieldErrors.name && (
+                  <span className="field-error" id="name-error" role="alert">
+                    {fieldErrors.name}
+                  </span>
+                )}
               </label>
               <label>
                 Email address
@@ -91,7 +207,18 @@ function ContactSection({
                   type="email"
                   placeholder="you@company.com"
                   required
+                  aria-invalid={Boolean(fieldErrors.email)}
+                  aria-describedby={fieldErrors.email ? "email-error" : undefined}
+                  onBlur={(event) => {
+                    const error = validateEmail(event.currentTarget.value);
+                    setFieldErrors((current) => ({ ...current, email: error }));
+                  }}
                 />
+                {fieldErrors.email && (
+                  <span className="field-error" id="email-error" role="alert">
+                    {fieldErrors.email}
+                  </span>
+                )}
               </label>
             </div>
             <label>
@@ -118,8 +245,9 @@ function ContactSection({
                 required
               />
             </label>
-            <button className="button button-primary form-submit" type="submit">
-              Move North <span aria-hidden="true">→</span>
+            <button className="button button-primary form-submit" type="submit" disabled={isCheckingEmail}>
+              {isCheckingEmail ? "Checking email…" : "Move North"}
+              {!isCheckingEmail && <span aria-hidden="true"> →</span>}
             </button>
             <p className="form-note">
               This opens your email app so you can review and send your enquiry.
