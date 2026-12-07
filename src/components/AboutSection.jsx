@@ -1,6 +1,4 @@
 
-import EchoText from "./reactbits/EchoText";
-
 function AboutSection() {
   return (
     <section
@@ -13,8 +11,8 @@ function AboutSection() {
           <p className="section-kicker about-kicker">Design with direction</p>
 
           <h2 id="about-title" className="about-title">
-  <EchoText text="North is the direction of your business" />
-</h2>
+            North is the direction of your business
+          </h2>
           
           <p className="section-description">
             Professional websites built to move your business forward, strengthen your online

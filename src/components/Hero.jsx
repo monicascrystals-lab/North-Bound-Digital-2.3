@@ -4,22 +4,6 @@ import { useEffect, useRef, useState } from "react";
 const backgroundVideo =
   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260723_145606_ab143199-b593-4941-bb1b-9afca215416b.mp4";
 
-function ArrowIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
-
 function Hero() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -60,16 +44,6 @@ function Hero() {
           <p className="hero-description reveal reveal-late">
             SEO-ready websites designed to help small businesses build trust, get found on Google and generate more enquiries.
           </p>
-          <div className="hero-actions reveal reveal-late">
-            <a className="button button-primary" href="#portfolio">
-              View My Work
-              <ArrowIcon />
-            </a>
-            <a className="button button-secondary" href="#contact">
-              Request a Website
-              <ArrowIcon />
-            </a>
-          </div>
         </div>
       </div>
     </section>

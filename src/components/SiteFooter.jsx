@@ -2,7 +2,7 @@ function SiteFooter({ onOpenCookieSettings }) {
   return (
     <footer className="site-footer">
       <div className="footer-inner">
-        <span>© {new Date().getFullYear()} North Bound Digital™. All rights reserved.</span>
+        <span>© 2023 North Bound Digital™. All rights reserved.</span>
         <div className="footer-contact-links">
           <a href="mailto:studio@northbounddigital.co.za">
             studio@northbounddigital.co.za

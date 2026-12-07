@@ -264,16 +264,6 @@ button {
   isolation: isolate;
 }
 
-.hero-video {
-  position: absolute;
-  z-index: -2;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
 .hero::before,
 .hero::after {
   position: absolute;
@@ -283,6 +273,17 @@ button {
   pointer-events: none;
 }
 
+.hero-video {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+}
+
 .hero::before {
   background: linear-gradient(
     90deg,
@@ -290,15 +291,17 @@ button {
     rgba(21, 50, 74, 0.68) 43%,
     rgba(21, 50, 74, 0.2) 100%
   );
+  mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
 }
 
 .hero::after {
   background: linear-gradient(
-    0deg,
-    rgba(13, 35, 53, 0.47),
-    transparent 34%,
+    to top,
+    transparent 0%,
+    rgba(13, 35, 53, 0.18) 8%,
+    transparent 35%,
     transparent 72%,
-    rgba(13, 35, 53, 0.22)
+    rgba(13, 35, 53, 0.22) 100%
   );
 }
 
@@ -1210,25 +1213,6 @@ h3 {
   margin: 0 auto;
 }
 
-.about-title-word {
-  display: inline-block;
-  margin-right: 0.24em;
-  opacity: 0;
-  transform: translateY(-60px);
-  transition:
-    transform 850ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 700ms ease;
-}
-
-.about-title-word:last-child {
-  margin-right: 0;
-}
-
-.about-title.is-visible .about-title-word {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 .about-layout .section-kicker {
   width: fit-content;
   margin-inline: auto;
@@ -1252,14 +1236,6 @@ h3 {
   color: var(--muted-text);
   font-size: 18px;
   line-height: 1.65;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .about-title-word {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
 }
 
 .principle-grid {
@@ -1516,6 +1492,10 @@ h3 {
   padding: 30px 34px;
   background: var(--navy);
   color: var(--white);
+}
+
+:root:not([data-theme="dark"]) .services-cta h3 {
+  color: #d9e8f2;
 }
 
 .services-cta h3,
@@ -2622,4 +2602,73 @@ textarea {
   a.whatsapp-button
 ) {
   border-radius: 999px;
+}
+
+.hero {
+  background: transparent;
+}
+
+.about-section,
+.services-section {
+  background: transparent;
+}
+
+:root:not([data-theme="dark"]) .services-section {
+  background: transparent;
+}
+
+.services-section .section-heading h2,
+.services-section .section-description,
+:root:not([data-theme="dark"]) .services-section .section-heading h2,
+:root:not([data-theme="dark"]) .services-section .section-description {
+  color: var(--charcoal);
+}
+
+.packages-section {
+  background: transparent;
+}
+
+:root:not([data-theme="dark"]) .packages-section {
+  background: transparent;
+}
+
+.portfolio-section {
+  background: transparent;
+}
+
+.contact-section {
+  background: transparent;
+  color: var(--charcoal);
+}
+
+.legal-page {
+  background: transparent;
+}
+
+.contact-section h2,
+.contact-section .section-heading h2 {
+  color: var(--charcoal);
+}
+
+.contact-section .section-description,
+.contact-section .section-note,
+.contact-email-block span {
+  color: var(--muted-text);
+}
+
+.contact-section .section-heading .section-kicker {
+  color: var(--teal);
+}
+
+.contact-email-block a {
+  color: var(--teal);
+  text-decoration-color: currentColor;
+}
+
+.services-section {
+  padding-bottom: 17px;
+}
+
+.services-section .services-cta {
+  margin-top: calc(clamp(84px, 10vw, 144px) + 17px);
 }
