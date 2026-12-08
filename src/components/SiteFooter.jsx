@@ -11,12 +11,12 @@ function SiteFooter({ onOpenCookieSettings }) {
           <a href="https://wa.me/27766115666">WhatsApp</a>
         </div>
         <nav className="footer-legal-links" aria-label="Legal">
-          <button className="footer-legal-link" type="button" disabled>
+          <a href="#terms-and-conditions">
             Terms and Conditions
-          </button>
-          <button className="footer-legal-link" type="button" disabled>
+          </a>
+          <a href="#privacy-policy">
             Privacy Policy
-          </button>
+          </a>
           <button className="footer-cookie-settings" type="button" onClick={onOpenCookieSettings}>
             Cookie settings
           </button>

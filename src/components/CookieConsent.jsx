@@ -64,9 +64,9 @@ function CookieConsent({ consent, openPreferences, onPreferencesOpened, onSave }
           </div>
         </>
       )}
-      <span className="cookie-privacy-link" aria-disabled="true">
+      <a className="cookie-privacy-link" href="#privacy-policy">
         Privacy Policy
-      </span>
+      </a>
     </aside>
   );
 }

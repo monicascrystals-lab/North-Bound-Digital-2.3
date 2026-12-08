@@ -611,7 +611,6 @@ h3 {
 
 .footer-contact-links a,
 .footer-legal-links a,
-.footer-legal-link,
 .footer-cookie-settings {
   border: 0;
   background: transparent;
@@ -622,21 +621,14 @@ h3 {
   text-decoration: none;
 }
 
-.footer-legal-link {
-  cursor: not-allowed;
-  opacity: 0.55;
-}
-
-.footer-legal-link:disabled {
-  color: inherit;
-}
-
 .footer-contact-links a:hover,
 .footer-legal-links a:hover,
 .footer-cookie-settings:hover {
   color: var(--white);
 }
 
+.footer-contact-links a:focus-visible,
+.footer-legal-links a:focus-visible,
 .footer-cookie-settings:focus-visible {
   outline: 2px solid var(--white);
   outline-offset: 3px;
@@ -707,8 +699,6 @@ h3 {
   font-size: 12px;
   font-weight: 600;
   text-underline-offset: 3px;
-  cursor: not-allowed;
-  opacity: 0.55;
 }
 
 .cookie-option {
