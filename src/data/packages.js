@@ -109,17 +109,17 @@ export const pricing = {
     Essential: {
       USD: { setup: 477, monthly: 55 },
       GBP: { setup: 355, monthly: 44 },
-      ZAR: { setup: 3500, monthly: 350 },
+      ZAR: { setup: 4500, monthly: 350 },
     },
     Business: {
       USD: { setup: 1148, monthly: 86 },
       GBP: { setup: 700, monthly: 55 },
-      ZAR: { setup: 5550, monthly: 725 },
+      ZAR: { setup: 7500, monthly: 725 },
     },
     Professional: {
       USD: { setup: 1720, monthly: 130 },
       GBP: { setup: 1400, monthly: 79 },
-      ZAR: { setup: 13000, monthly: 1350 },
+      ZAR: { setup: 15000, monthly: 1350 },
     },
   },
   optionalServices: {
