@@ -27,17 +27,11 @@ function CookieConsent({ consent, openPreferences, onPreferencesOpened, onSave }
       <h2 id="cookie-preferences-title">Cookie Preferences</h2>
       {isManaging ? (
         <>
-          <p>Choose which optional cookies you allow. Essential cookies remain enabled for website operation.</p>
-          <div className="cookie-option">
-            <div>
-              <strong>Essential</strong>
-              <span>Always enabled</span>
-            </div>
-          </div>
+          <p>Choose whether to allow Google Analytics. Your preference is saved in your browser's local storage.</p>
           <label className="cookie-option cookie-option-toggle">
             <span>
               <strong>Analytics</strong>
-              <small>Helps us understand how visitors use the website.</small>
+              <small>Allows Google Analytics cookies to measure how visitors use the website.</small>
             </span>
             <input
               type="checkbox"
@@ -50,19 +44,19 @@ function CookieConsent({ consent, openPreferences, onPreferencesOpened, onSave }
               Save preferences
             </button>
             <button className="cookie-button" type="button" onClick={() => savePreferences(false)}>
-              Reject non-essential
+              Reject analytics
             </button>
           </div>
         </>
       ) : (
         <>
-          <p>We use essential cookies to operate this website and, with your permission, analytics cookies to understand how visitors use the site.</p>
+          <p>We save your theme and analytics preference in your browser's local storage. If you allow analytics, Google Analytics may use cookies to understand how visitors use the site.</p>
           <div className="cookie-actions">
             <button className="cookie-button cookie-button-primary" type="button" onClick={() => savePreferences(true)}>
-              Accept all
+              Accept analytics
             </button>
             <button className="cookie-button" type="button" onClick={() => savePreferences(false)}>
-              Reject non-essential
+              Reject analytics
             </button>
             <button className="cookie-button cookie-button-text" type="button" onClick={() => setIsManaging(true)}>
               Manage preferences

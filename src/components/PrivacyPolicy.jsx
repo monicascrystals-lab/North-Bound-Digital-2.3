@@ -8,7 +8,7 @@ Website: northbounddigital.co.za
 Email: studio@northbounddigital.co.za
 Telephone / WhatsApp: +27 76 611 5666
 
-Last updated: 15 November 2026
+Last updated: 8 December 2026
 
 ## 1. Introduction
 North Bound Digital respects your privacy and is committed to protecting personal information processed in connection with its website and services.
@@ -115,7 +115,7 @@ Where necessary to provide services, North Bound Digital may receive access to:
 North Bound Digital will only request access that is reasonably necessary to perform the agreed services.
 
 ## 5. Information Collected Through the Website
-When a person visits northbounddigital.co.za, certain technical information may be collected automatically through hosting, analytics or related technologies.
+When a person visits northbounddigital.co.za, the website's hosting and infrastructure providers may process technical information needed to deliver, secure and troubleshoot the website. If the visitor accepts analytics, Google Analytics also processes information about the visit as described below.
 
 This may include:
 - IP address;
@@ -130,10 +130,10 @@ This may include:
 - interactions with website content; and
 - cookie or similar identifier information.
 
-North Bound Digital may use this information to understand how the website is used, improve website performance and identify technical or security issues.
+Hosting and infrastructure information may be used to deliver and secure the website and diagnose technical issues. Analytics information is used to understand website usage and performance only when analytics consent has been given.
 
 ## 6. Google Analytics
-North Bound Digital intends to use Google Analytics to understand website traffic and visitor behaviour.
+The website uses Google Analytics (measurement ID G-F4W3WS6N24) to understand website traffic and visitor behaviour. Google Analytics is loaded only after a visitor accepts analytics in the cookie preferences. If analytics is rejected or has not been accepted, the website does not load the Google Analytics script.
 
 Google Analytics may collect information such as:
 - number of visitors;
@@ -147,67 +147,33 @@ Google Analytics may collect information such as:
 
 Google Analytics uses a first-party cookie, including the _ga cookie, to distinguish users and sessions where analytics storage is enabled.
 
-North Bound Digital will configure analytics and cookie practices in accordance with applicable privacy requirements.
-
-Where legally required, analytics cookies or similar technologies will only be used after appropriate consent has been obtained.
+The website's cookie preferences allow visitors to accept or reject analytics. A visitor may change this choice through the cookie preferences control in the website footer. Analytics cookies and similar identifiers are used only when analytics has been accepted.
 
 Google processes information according to its own privacy policies and service terms.
 
 ## 7. Cookies and Similar Technologies
-The North Bound Digital website may use cookies or similar technologies for:
-- essential website functionality;
-- security;
-- analytics;
-- remembering user preferences; and
-- measuring website performance.
+The website currently uses browser local storage to remember a visitor's display theme and analytics consent choice. These preference values are stored in the visitor's browser and are not cookies. The website's theme preference does not contain contact or project information.
 
-Cookies may be divided into:
-
-### Essential cookies
-These are necessary for the website or a requested service to function properly.
-
-### Analytics cookies
-These help North Bound Digital understand how visitors use the website.
-
-Where consent is legally required, non-essential cookies will not be activated until the visitor has made an appropriate choice.
-
-Visitors may also be able to control cookies through their browser settings.
-
-Disabling certain cookies may affect some website functionality.
+If a visitor accepts analytics, Google Analytics may use cookies or similar identifiers, including the _ga cookie, to measure visits and interactions. The site does not load Google Analytics before the visitor accepts analytics. A visitor can reject analytics or change their choice through the cookie preferences control in the website footer. Browser settings can also be used to clear local storage and cookies, although clearing the saved consent choice may cause the preferences prompt to appear again.
 
 ## 8. Contact and Enquiry Forms
-North Bound Digital may use website forms to receive enquiries or project information.
+The website enquiry form asks for a name, email address, package or service selection, and project message. The package selection is optional; the name, email address and message are required. The form does not send the enquiry to a website form service. After validating the email address, the website opens the visitor's email application and prepares an email addressed to studio@northbounddigital.co.za. The visitor chooses whether to send it. North Bound Digital receives the enquiry only if the visitor sends the email.
 
-Information submitted through these forms may include:
-- name;
-- email address;
-- telephone number;
-- business name;
-- project information; and
-- message content.
+Before opening the email application, the website checks whether the email domain appears able to receive email. For this check, the website sends the domain portion of the entered email address to Google Public DNS and requests its mail-server (MX) record, and if necessary its address (A) record. Google may also receive the visitor's IP address and ordinary request and device information. The website does not send the full email address or the enquiry message to Google Public DNS.
 
-This information will be used primarily to:
+If the visitor sends the prepared email, the email and any included information may include the visitor's name, email address, selected package or service, displayed price and currency, and project message. The visitor's email provider will process the message in accordance with its own terms and privacy practices.
+
+North Bound Digital uses information received in an enquiry to:
 - respond to enquiries;
 - prepare quotations;
 - communicate with prospective clients;
 - provide services; and
 - maintain appropriate business records.
 
-Visitors should avoid submitting unnecessary sensitive personal information through general enquiry forms.
+Visitors should avoid including sensitive personal information that is not needed to respond to the enquiry.
 
-## 9. Netlify
-North Bound Digital may use Netlify for website hosting, deployment, infrastructure and website form functionality.
-
-When a website is hosted through or interacts with Netlify, Netlify may process technical information such as:
-- IP addresses;
-- browser and device information;
-- website usage information;
-- form submissions; and
-- other information necessary to provide its services.
-
-Where Netlify processes information on behalf of North Bound Digital, its processing is subject to the relevant contractual and data-processing arrangements between the parties.
-
-Netlify's own services and websites are also subject to Netlify's own privacy terms.
+## 9. External Website and DNS Services
+The website contacts Google Public DNS to perform the email-domain check described in section 8. Google processes that request under its own privacy terms. The website's hosting provider may also process technical information such as IP addresses and browser and device details to deliver and protect the website. Enquiry emails are sent through the visitor's chosen email provider if the visitor chooses to send them; they are not submitted through a website form service.
 
 ## 10. Why We Process Personal Information
 North Bound Digital may process personal information for lawful purposes including:
@@ -292,6 +258,7 @@ These may include providers of:
 - website hosting;
 - cloud storage;
 - analytics;
+- DNS lookup services;
 - domain services;
 - payment processing;
 - email services;
@@ -505,7 +472,7 @@ Use of the website does not, by itself, mean that a visitor has consented to eve
 
 Consent will not be treated as valid where applicable law requires a separate, specific or informed choice.
 
-By voluntarily providing personal information to North Bound Digital for an enquiry or project, the person acknowledges that North Bound Digital may process that information for the purposes explained in this Privacy Policy and as otherwise permitted by law.`;
+Providing personal information does not, by itself, constitute consent where the law requires a separate, specific or informed consent. North Bound Digital may process information voluntarily provided for an enquiry or project for the purposes explained in this Privacy Policy and on another lawful basis where applicable.`;
 
 function PrivacyPolicy() {
   return <LegalDocument markdown={privacyPolicyMarkdown} />;

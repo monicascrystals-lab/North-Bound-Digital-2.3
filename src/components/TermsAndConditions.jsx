@@ -8,7 +8,7 @@ Website: **northbounddigital.co.za**
 Email: [**studio@northbounddigital.co.za**](mailto:studio@northbounddigital.co.za)
 Telephone / WhatsApp: **+27 76 611 5666**
 
-**Last updated: 15 November 2026**
+**Last updated: 8 December 2026**
 
 ---
 
@@ -41,12 +41,6 @@ Email: [**studio@northbounddigital.co.za**](mailto:studio@northbounddigital.co.z
 Telephone / WhatsApp: **+27 76 611 5666**
 
 Country of operation: **South Africa**
-
-### Physical and service address
-**Physical business / service address:**
-**[INSERT VALID PHYSICAL ADDRESS BEFORE LAUNCH]**
-
-The above address must be an address that North Bound Digital is lawfully entitled to use and at which legal documents may validly be received or served.
 
 Electronic notices may additionally be sent to:
 
@@ -120,7 +114,7 @@ Prices will be those stated in the applicable quotation, package, proposal or in
 Unless expressly stated otherwise, North Bound Digital's service fee does not include independent third-party costs such as:
 
 - domain registration or renewal;
-- website hosting;
+- third-party hosting charges not included in the selected package or hosting plan;
 - paid plugins;
 - premium software;
 - premium fonts;
@@ -161,12 +155,16 @@ North Bound Digital is not responsible for loss of a domain caused by a client's
 
 ---
 
-## 8. Hosting and Deployment
-Website hosting is not included unless expressly stated in the quotation, package or separate agreement.
+## 8. Hosting, Monthly Management and Deployment
+The website packages displayed on the North Bound Digital website are priced with a setup fee and a monthly fee. The monthly fee covers the ongoing website management subscription described on the website and in the accepted quotation. The advertised package subscription has a minimum term of 12 months, as stated on the website. The subscription start date will be stated in the accepted quotation and will ordinarily be the date the website is launched and the included hosting and management begin, unless the quotation states another agreed date. Monthly subscription fees are billed monthly in advance from that start date. The quotation will state the selected package, setup fee, monthly amount, subscription start date, billing frequency and cancellation terms before the client accepts.
 
-North Bound Digital may assist the client with selecting, configuring or connecting a suitable hosting or deployment provider.
+During an active package subscription, monthly website management includes the services listed for that subscription, which currently include hosting, SSL security, website monitoring, technical maintenance, backups, content and menu updates, special promotions, functionality checks, technical support and domain management. The precise scope and reasonable usage limits for updates and support are those confirmed in the accepted quotation. Work outside that scope, including new features, redesigns, substantial content work or third-party licence charges, may be quoted separately.
 
-Ongoing hosting fees remain the client's responsibility unless a separate hosting agreement expressly provides otherwise.
+Website Care and Managed Hosting may also be purchased separately where offered. Their inclusions, fees, term and billing arrangements are those set out in the applicable quotation or service agreement. A standalone service does not automatically include every feature of a website package subscription.
+
+Domain connection and SSL/HTTPS setup are included in website packages as described on the website. Domain registration and renewal fees, and third-party subscriptions or service charges, remain excluded unless the accepted quotation expressly includes them.
+
+North Bound Digital may assist the client with selecting, configuring or connecting a suitable hosting or deployment provider. Hosting and other third-party services remain subject to provider terms, availability and price changes.
 
 North Bound Digital is not responsible for:
 
@@ -183,10 +181,12 @@ except to the extent that the problem was directly caused by North Bound Digital
 ---
 
 ## 9. Payment
-Unless otherwise agreed in writing:
+Unless otherwise stated in the accepted quotation:
 
-- **50% of the project fee is payable as a deposit before work begins; and**
-- **the remaining 50% is payable before the final website is launched, transferred or handed over.**
+- **50% of the website setup fee is payable as a deposit before work begins; and**
+- **the remaining 50% of the setup fee is payable before the final website is launched, transferred or handed over.**
+
+The monthly subscription fee is separate from the setup fee and is billed monthly in advance from the subscription start date stated in the accepted quotation. A website package subscription runs for the minimum 12-month term described in section 8. A client may request cancellation in writing by email to studio@northbounddigital.co.za. For a consumer agreement governed by the Consumer Protection Act, the consumer may cancel a fixed-term agreement early on 20 business days’ written or other recorded notice; a reasonable cancellation penalty may be charged only where permitted by law. At the end of the fixed term, the subscription will continue month-to-month unless the client directs North Bound Digital to end it on the expiry date or agrees to a further fixed term. Any notice, renewal or cancellation rights required by law will apply. The quotation will disclose any cancellation charge that may apply.
 North Bound Digital may delay commencement until the deposit has cleared.
 
 Where work is divided into milestones, different payment arrangements may be specified in the quotation.
@@ -468,9 +468,9 @@ Where a third-party platform changes or discontinues a service after project com
 ---
 
 ## 23. Maintenance and Post-Launch Work
-Unless maintenance is expressly included in the package or governed by a separate maintenance agreement, completion of a website does not include indefinite future maintenance.
+The monthly management included with an active website package subscription, and the separately offered Website Care service, are governed by section 8 and the accepted quotation. They continue only while the relevant subscription or service agreement remains active and paid.
 
-Ongoing services such as:
+After included package support ends or a maintenance service expires, completion of the website does not include indefinite future maintenance. Unless included in an active service agreement, ongoing services such as:
 
 - content updates;
 - software updates;
@@ -488,7 +488,7 @@ may be quoted separately.
 ## 24. Backups and Handover
 Before handover, North Bound Digital will take reasonable care in handling project files in its possession.
 
-Once a website, account or project has been transferred or handed over, the client is responsible for maintaining appropriate backups unless backup services are expressly included in an active maintenance or hosting agreement.
+While a package management subscription or other service that includes backups is active, North Bound Digital will provide the backup service described in the accepted quotation. Once that service ends or the website is transferred to another provider, the client is responsible for arranging ongoing backups.
 
 North Bound Digital does not guarantee indefinite storage of client project files after completion.
 
@@ -790,9 +790,6 @@ Email: [**studio@northbounddigital.co.za**](mailto:studio@northbounddigital.co.z
 Telephone / WhatsApp: **+27 76 611 5666**
 
 Country: **South Africa**
-
-### Physical address / address for service of legal documents
-**[INSERT VALID PHYSICAL SERVICE ADDRESS BEFORE LAUNCH]**
 
 Electronic notices may additionally be sent to:
 
