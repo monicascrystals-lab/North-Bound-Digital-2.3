@@ -1,4 +1,6 @@
 
+import EchoHeading from "./EchoHeading.jsx";
+
 function AboutSection() {
   return (
     <section
@@ -11,7 +13,7 @@ function AboutSection() {
           <p className="section-kicker about-kicker">Design with direction</p>
 
           <h2 id="about-title" className="about-title">
-            North is the direction of your business
+            <EchoHeading text="North is the direction of your business" />
           </h2>
           
           <p className="section-description">

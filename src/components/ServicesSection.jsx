@@ -1,6 +1,7 @@
 import { useState } from "react";
 import services from "../data/services.js";
 import SectionHeading from "./SectionHeading.jsx";
+import MagicBento from "./MagicBento.jsx";
 
 const iconPaths = {
   layers: <><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></>,
@@ -41,108 +42,114 @@ function ServicesSection({ currencyCode = "USD" }) {
         <SectionHeading
           headingId="services-title"
           title="Our Services"
-          description="Professional digital services designed to help your business build a strong, credible and effective online presence."
+          animatedTitle
         />
-        <div className="service-grid">
-          {services.map((service, index) => {
+        <MagicBento
+          className="services-bento"
+          columns={3}
+          rowHeight={300}
+          gap={10}
+          radius={10}
+          theme="dark"
+          glowColor="#a6bfd0"
+          enableStars
+          particleCount={25}
+          spotlightRadius={350}
+          intro={false}
+          clickEffect={false}
+          textAutoHide={false}
+          style={{ gridAutoRows: "minmax(300px, auto)" }}
+          items={services.map((service, index) => {
             const expanded = expandedServices.includes(service.title);
             const detailsId = `service-details-${index}`;
 
-            return (
-              <article
-                className={`service-card${expanded ? " expanded" : ""}`}
-                key={service.title}
-              >
-                <ServiceIcon name={service.icon} />
-                <h3>{service.title}</h3>
-                <p className="service-summary">{service.shortDescription}</p>
-                <div
-                  className="service-details"
-                  id={detailsId}
-                  aria-hidden={!expanded}
-                  inert={!expanded}
-                >
-                  <div className="service-details-inner">
-                    {service.includedItems?.length > 0 && (
-                      <ul className="check-list compact-list">
-                        {service.includedItems.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    )}
-                    {(service.priceLine || service.pricingOptions) && (
-                      <div className="service-pricing">
-                        {service.availableSeparately && (
-                          <span className="service-pricing-availability">
-                            Available separately; no website package required.
-                          </span>
-                        )}
-                        {service.packageLink && (
-                          <a
-                            className="button button-primary service-package-link"
-                            href={service.packageLink.href}
-                          >
-                            {service.packageLink.label}
-                          </a>
-                        )}
-                        {service.pricingOptions && (
-                          <ul className="service-pricing-options">
-                            {service.pricingOptions.map((option) => (
-                              <li key={option.name}>
-                                <div className="service-pricing-option">
-                                  <span>{option.name}</span>
-                                </div>
-                                {option.includedItems && (
-                                  <ul className="service-pricing-inclusions">
-                                    {option.includedItems.map((item) => (
-                                      <li key={item}>{item}</li>
-                                    ))}
-                                  </ul>
-                                )}
-                                {option.note && (
-                                  <p className="service-pricing-note">
-                                    {option.note}
-                                  </p>
-                                )}
-                              </li>
+            return {
+              id: service.title,
+              content: (
+                <article className={`service-card${expanded ? " expanded" : ""}`}>
+                  <div className="service-card-header">
+                    <ServiceIcon name={service.icon} />
+                    <h3>{service.title}</h3>
+                  </div>
+                  <div className="service-card-body">
+                    <p className="service-summary">{service.shortDescription}</p>
+                    <div
+                      className="service-details"
+                      id={detailsId}
+                      aria-hidden={!expanded}
+                      inert={!expanded}
+                    >
+                      <div className="service-details-inner">
+                        {service.includedItems?.length > 0 && (
+                          <ul className="check-list compact-list">
+                            {service.includedItems.map((item) => (
+                              <li key={item}>{item}</li>
                             ))}
                           </ul>
                         )}
-                        {service.priceNote && (
-                          <p className="service-pricing-note">
-                            {service.priceNote}
-                          </p>
+                        {(service.priceLine || service.pricingOptions) && (
+                          <div className="service-pricing">
+                            {service.availableSeparately && (
+                              <span className="service-pricing-availability">
+                                Available separately; no website package required.
+                              </span>
+                            )}
+                            {service.packageLink && (
+                              <a
+                                className="button button-primary service-package-link"
+                                href={service.packageLink.href}
+                              >
+                                {service.packageLink.label}
+                              </a>
+                            )}
+                            {service.pricingOptions && (
+                              <ul className="service-pricing-options">
+                                {service.pricingOptions.map((option) => (
+                                  <li key={option.name}>
+                                    <div className="service-pricing-option">
+                                      <span>{option.name}</span>
+                                    </div>
+                                    {option.includedItems && (
+                                      <ul className="service-pricing-inclusions">
+                                        {option.includedItems.map((item) => (
+                                          <li key={item}>{item}</li>
+                                        ))}
+                                      </ul>
+                                    )}
+                                    {option.note && (
+                                      <p className="service-pricing-note">
+                                        {option.note}
+                                      </p>
+                                    )}
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                            {service.priceNote && (
+                              <p className="service-pricing-note">
+                                {service.priceNote}
+                              </p>
+                            )}
+                          </div>
                         )}
                       </div>
-                    )}
+                    </div>
                   </div>
-                </div>
-                <button
-                  className="expand-link"
-                  type="button"
-                  aria-expanded={expanded}
-                  aria-controls={detailsId}
-                  onClick={() => toggleService(service.title)}
-                >
-                  {expanded ? "Show less" : "Learn more"}
-                  <span className="expand-chevron" aria-hidden="true">⌄</span>
-                </button>
-              </article>
-            );
+                  <button
+                    className="expand-link"
+                    type="button"
+                    aria-expanded={expanded}
+                    aria-controls={detailsId}
+                    onClick={() => toggleService(service.title)}
+                  >
+                    {expanded ? "Show less" : "Learn more"}
+                    <span className="expand-chevron" aria-hidden="true">⌄</span>
+                  </button>
+                </article>
+              ),
+            };
           })}
-        </div>
-        <div className="services-cta">
-          <div>
-            <h3>Need Something More Specific?</h3>
-            <p>
-              Every business is different. If you need a custom website feature
-              or service, let’s shape a solution around your requirements.
-            </p>
-          </div>
-          <a className="button button-primary" href="#contact">
-            Discuss Your Project <span aria-hidden="true">→</span>
-          </a>
-        </div>
+        />
       </div>
     </section>
   );

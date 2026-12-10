@@ -1,6 +1,9 @@
 import { useState } from "react";
 import packages, { currencies, formatPrice, pricing } from "../data/packages.js";
 import SectionHeading from "./SectionHeading.jsx";
+import MagicBento from "./MagicBento.jsx";
+
+const OFFER_END = new Date("2027-01-31T23:59:59+02:00");
 
 const packageFormOptions = {
   Essential: "Essential website (up to 3 pages)",
@@ -12,8 +15,17 @@ function PackageCard({ details, currency, onChoose }) {
   const [expanded, setExpanded] = useState(false);
   const detailsId = `features-${details.name.toLowerCase()}`;
   const prices = details.prices[currency.code];
-  const setupPrice = formatPrice(prices.setup, currency);
+  const launchOfferActive = new Date() <= OFFER_END;
+  const discountedSetup = Math.round(prices.setup * 0.75);
+  const setupSavings = prices.setup - discountedSetup;
+  const setupPrice = formatPrice(
+    launchOfferActive ? discountedSetup : prices.setup,
+    currency,
+  );
+  const originalSetupPrice = formatPrice(prices.setup, currency);
+  const savingsPrice = formatPrice(setupSavings, currency);
   const monthlyPrice = formatPrice(prices.monthly, currency);
+  const savingsBadge = `Save ${savingsPrice}`;
 
   return (
     <article
@@ -23,9 +35,24 @@ function PackageCard({ details, currency, onChoose }) {
       <div className="package-card-content">
         <p className="package-name">{details.name}</p>
         <div className="package-pricing" aria-label={`${details.name} pricing`}>
-          <p>
+          <p className="package-setup-price">
+            {launchOfferActive && (
+              <>
+                <span className="visually-hidden">Original price: </span>
+                <s className="package-original-price">{originalSetupPrice}</s>
+              </>
+            )}
+            <span className="visually-hidden">
+              {launchOfferActive ? "Discounted price: " : "Setup price: "}
+            </span>
             <span className="package-fee-value">{setupPrice}</span>
             <span className="package-fee-label"> setup</span>
+            {launchOfferActive && (
+              <>
+                <span className="package-save-badge">{savingsBadge}</span>
+                <span className="package-offer-end">Offer ends 31 Jan 2027</span>
+              </>
+            )}
           </p>
           <p>
             <span className="package-fee-value">{monthlyPrice}</span>
@@ -89,6 +116,7 @@ function PackageSection({
   onCurrencyChange,
 }) {
   const currency = currencies.find((item) => item.code === currencyCode) ?? currencies[0];
+  const launchOfferActive = new Date() <= OFFER_END;
 
   return (
     <section
@@ -100,6 +128,7 @@ function PackageSection({
         <SectionHeading
           headingId="packages-title"
           title="Website Packages"
+          animatedTitle
           description="Professional website packages designed for businesses at every stage. Choose the option that best fits your needs, or contact me for a custom solution."
         />
         <div className="currency-control">
@@ -116,32 +145,37 @@ function PackageSection({
             ))}
           </select>
         </div>
-        <div className="package-grid">
-          {packages.map((details) => (
-            <PackageCard
-              key={details.name}
-              details={details}
-              currency={currency}
-              onChoose={onChoosePackage}
-            />
-          ))}
-        </div>
-        <p className="package-support-note">
-          Package page limits refer to total individual pages, not sections.
-          Complex integrations, custom application development and extensive
-          CMS functionality are quoted separately if they exceed the agreed scope.
-        </p>
-        <div className="pricing-notes">
-          <p>
-            Prices shown are starting prices. Final pricing may vary depending
-            on project requirements, functionality, content, integrations and
-            additional features.
-          </p>
-          <p>
-            A 50% deposit is required before work begins. The remaining 50% is
-            payable before the website is launched or handed over.
-          </p>
-        </div>
+        {launchOfferActive && (
+          <div className="launch-offer-banner" role="status">
+            25% off all setup fees until 31 January 2027
+          </div>
+        )}
+        <MagicBento
+          className="packages-bento"
+          columns={3}
+          rowHeight={480}
+          gap={10}
+          radius={10}
+          theme="dark"
+          glowColor="#a6bfd0"
+          enableStars
+          particleCount={25}
+          spotlightRadius={350}
+          intro={false}
+          clickEffect={false}
+          textAutoHide={false}
+          style={{ gridAutoRows: "minmax(480px, auto)" }}
+          items={packages.map((details) => ({
+            id: details.name,
+            content: (
+              <PackageCard
+                details={details}
+                currency={currency}
+                onChoose={onChoosePackage}
+              />
+            ),
+          }))}
+        />
         <div className="custom-quote">
           <div>
             <p className="section-kicker">Custom solution</p>
@@ -185,7 +219,7 @@ function PackageSection({
               ))}
             </ul>
             <p className="subscription-commitment">
-              "All website packages include a minimum 12-month subscription commitment. This covers your website's ongoing hosting, maintenance and management. Cancellation conditions and website ownership arrangements will be clearly explained before your project begins."
+              All website packages include a minimum 12-month subscription commitment. This covers your website's ongoing hosting, maintenance and management. Cancellation conditions and website ownership arrangements will be clearly explained before your project begins.
             </p>
             <p className="pricing-exclusions">
               Third-party subscriptions, premium assets, booking software licences and external service fees are excluded unless explicitly included in a quotation.

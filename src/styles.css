@@ -7,8 +7,8 @@
   --teal-hover: #101820;
   --accent-blue: #647488;
   --ivory: #F4F7F9;
-  --main-background: #EAF0F4;
-  --alternate-background: #DCE6EC;
+  --main-background: #A6BFD0;
+  --alternate-background: #A6BFD0;
   --accent-background: #A6BFD0;
   --charcoal: #101820;
   --white: #fff;
@@ -1142,6 +1142,13 @@ h3 {
   }
 }
 
+:root:not([data-theme="dark"]) .services-section .services-bento .service-card,
+:root:not([data-theme="dark"]) .services-section .services-bento .service-card *,
+:root:not([data-theme="dark"]) .packages-section .packages-bento .package-card,
+:root:not([data-theme="dark"]) .packages-section .packages-bento .package-card * {
+  color: #fff !important;
+}
+
 .content-width {
   width: min(100%, 1240px);
   margin: 0 auto;
@@ -1473,22 +1480,6 @@ h3 {
   transform: rotate(180deg);
 }
 
-.services-cta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  margin-top: 34px;
-  padding: 30px 34px;
-  background: var(--navy);
-  color: var(--white);
-}
-
-:root:not([data-theme="dark"]) .services-cta h3 {
-  color: #d9e8f2;
-}
-
-.services-cta h3,
 .custom-quote h3 {
   margin: 0;
   font-size: 22px;
@@ -1496,17 +1487,12 @@ h3 {
   letter-spacing: -0.03em;
 }
 
-.services-cta p,
 .custom-quote p {
   max-width: 650px;
   margin: 10px 0 0;
   color: rgba(255, 255, 255, 0.72);
   font-size: 14px;
   line-height: 1.65;
-}
-
-.services-cta .button {
-  flex: 0 0 auto;
 }
 
 .packages-section {
@@ -1534,7 +1520,7 @@ h3 {
 
 .currency-control label {
   color: var(--muted-text);
-  font-size: 13px;
+  font-size: 18px;
   font-weight: 600;
 }
 
@@ -1579,6 +1565,32 @@ a:focus-visible {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
   gap: 14px;
+}
+
+.launch-offer-banner {
+  width: 100%;
+  margin: 0 0 18px;
+  padding: 10px 16px;
+  border: 1px solid rgba(166, 191, 208, 0.28);
+  background: #000E23;
+  color: #F4F7F9;
+  font-family: var(--heading-font);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .package-card {
@@ -1662,6 +1674,39 @@ a:focus-visible {
   line-height: 1.4;
 }
 
+.package-original-price {
+  display: block;
+  min-height: 15px;
+  margin-bottom: 2px;
+  color: var(--muted-text);
+  font-size: 12px;
+  line-height: 1.25;
+  text-decoration-thickness: 1px;
+}
+
+.package-save-badge {
+  display: table;
+  margin-top: 7px;
+  padding: 3px 7px;
+  border: 1px solid rgba(166, 191, 208, 0.38);
+  background: rgba(166, 191, 208, 0.12);
+  color: var(--navy);
+  font-family: var(--heading-font);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.package-offer-end {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted-text);
+  font-size: 9px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
 .package-price {
   margin: 0;
   color: var(--navy);
@@ -1729,7 +1774,6 @@ a:focus-visible {
 
 .package-choose span,
 .custom-quote .button span,
-.services-cta .button span,
 .form-submit span {
   font-size: 17px;
   transition: transform 0.2s ease;
@@ -1737,7 +1781,6 @@ a:focus-visible {
 
 .package-choose:hover span,
 .custom-quote .button:hover span,
-.services-cta .button:hover span,
 .form-submit:hover span {
   transform: translateX(3px);
 }
@@ -2209,7 +2252,6 @@ a:focus-visible {
     gap: 40px;
   }
 
-  .services-cta,
   .custom-quote {
     align-items: flex-start;
     flex-direction: column;
@@ -2314,13 +2356,16 @@ a:focus-visible {
     font-size: 15px;
   }
 
-  .packages-section .currency-control label,
   .packages-section .package-pages,
   .packages-section .package-highlights li,
   .packages-section .check-list li,
   .packages-section .package-includes-label,
   .packages-section .package-choose {
     font-size: 14px;
+  }
+
+  .packages-section .currency-control label {
+    font-size: 16px;
   }
 
   .packages-section .package-price span,
@@ -2339,8 +2384,7 @@ a:focus-visible {
   }
 
   .care-card,
-  .custom-quote,
-  .services-cta {
+  .custom-quote {
     padding: 24px 21px;
   }
 
@@ -2529,7 +2573,6 @@ a:focus-visible {
   border-color: var(--teal);
 }
 
-:root[data-theme="dark"] .services-cta,
 :root[data-theme="dark"] .custom-quote,
 :root[data-theme="dark"] .care-card,
 :root[data-theme="dark"] .site-footer {
@@ -2659,6 +2702,147 @@ textarea {
   padding-bottom: 17px;
 }
 
-.services-section .services-cta {
-  margin-top: calc(clamp(84px, 10vw, 144px) + 17px);
+.services-section {
+  padding-bottom: 17px;
+}
+
+.packages-section {
+  padding-top: clamp(28px, 3.45vw, 44px);
+}
+
+/* Magic Bento surfaces use the component's live light/dark palette. */
+.services-bento,
+.packages-bento,
+.contact-bento {
+  color: var(--mb-ink);
+}
+
+.services-section .services-bento .service-card {
+  box-sizing: border-box;
+  grid-column: auto;
+  min-height: 100%;
+  padding: 8px;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--mb-ink);
+  transform: none;
+  transition: none;
+}
+
+.services-section .services-bento .service-card:hover,
+.services-section .services-bento .service-card.expanded {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.services-section .services-bento .service-card h3 {
+  color: var(--mb-ink);
+}
+
+.services-section .services-bento .service-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.services-section .services-bento .service-card-header .service-icon {
+  flex: 0 0 40px;
+  margin: 0;
+}
+
+.services-section .services-bento .service-card-body {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.services-section .services-bento .service-summary {
+  margin: 0 0 16px;
+}
+
+.services-bento .service-summary,
+.services-bento .service-details,
+.services-bento .service-pricing-note {
+  color: var(--mb-muted);
+}
+
+.packages-section .packages-bento .package-card {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 8px;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--mb-ink);
+}
+
+.packages-section .packages-bento .package-card.featured {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.packages-section .packages-bento .package-card-content {
+  height: auto;
+}
+
+.packages-section .packages-bento .package-name,
+.packages-section .packages-bento .package-pricing p {
+  color: var(--mb-ink);
+}
+
+.packages-section .packages-bento .package-description,
+.packages-section .packages-bento .package-pages,
+.packages-section .packages-bento .package-fee-label,
+.packages-section .packages-bento .package-original-price,
+.packages-section .packages-bento .package-offer-end {
+  color: var(--mb-muted);
+}
+
+.packages-section .packages-bento .package-save-badge {
+  color: var(--mb-ink);
+  border-color: color-mix(in srgb, var(--mb-ink) 38%, transparent);
+  background: color-mix(in srgb, var(--mb-ink) 10%, transparent);
+}
+
+.contact-bento .contact-layout {
+  min-height: 100%;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+}
+
+.contact-bento .contact-intro,
+.contact-bento .section-heading h2,
+.contact-bento .section-description,
+.contact-bento .contact-email-block a {
+  color: var(--mb-ink);
+}
+
+.contact-bento .contact-section .section-heading .section-kicker,
+.contact-bento .contact-email-block a {
+  color: var(--mb-ink);
+}
+
+.contact-bento .contact-email-block span {
+  color: var(--mb-muted);
+}
+
+.contact-bento .contact-form {
+  padding: clamp(18px, 3vw, 29px);
+}
+
+@media (max-width: 760px) {
+  .contact-bento .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magic-bento *,
+  .magic-bento *::before,
+  .magic-bento *::after {
+    scroll-behavior: auto !important;
+  }
 }

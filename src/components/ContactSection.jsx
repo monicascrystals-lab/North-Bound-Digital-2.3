@@ -1,5 +1,6 @@
 import { useState } from "react";
 import SectionHeading from "./SectionHeading.jsx";
+import MagicBento from "./MagicBento.jsx";
 
 const contactEmail = "studio@northbounddigital.co.za";
 const packageOptions = [
@@ -162,8 +163,26 @@ function ContactSection({
       aria-labelledby="contact-title"
     >
       <div className="content-width">
-        <div className="contact-layout">
-          <div className="contact-intro">
+        <MagicBento
+          className="contact-bento"
+          columns={1}
+          rowHeight={460}
+          gap={10}
+          radius={10}
+          theme="dark"
+          glowColor="#a6bfd0"
+          enableStars
+          particleCount={25}
+          spotlightRadius={350}
+          intro={false}
+          clickEffect={false}
+          textAutoHide={false}
+          style={{ gridAutoRows: "minmax(460px, auto)" }}
+          items={[{
+            id: "contact",
+            content: (
+              <div className="contact-layout">
+                <div className="contact-intro">
             <SectionHeading
               headingId="contact-title"
               kicker="Your next step"
@@ -176,8 +195,8 @@ function ContactSection({
               <span>Phone</span>
               <a href="tel:+27766115666">+27 76 611 5666</a>
             </div>
-          </div>
-          <form className="contact-form" onSubmit={handleSubmit}>
+                </div>
+                <form className="contact-form" onSubmit={handleSubmit}>
             <div className="form-row">
               <label>
                 Your name
@@ -257,8 +276,11 @@ function ContactSection({
                 {formStatus}
               </p>
             )}
-          </form>
-        </div>
+                </form>
+              </div>
+            ),
+          }]}
+        />
       </div>
     </section>
   );
