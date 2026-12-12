@@ -53,7 +53,7 @@ const stillAndSageProject = {
   ],
 };
 
-function PortfolioSection() {
+export function PortfolioShowcase() {
   const [activeProject, setActiveProject] = useState(null);
   const openerRef = useRef(null);
   const modalRef = useRef(null);
@@ -234,6 +234,24 @@ function PortfolioSection() {
           </div>,
           document.body,
         )}
+    </section>
+  );
+}
+
+function PortfolioSection() {
+  return (
+    <section
+      className="portfolio-section section-pad"
+      id="portfolio"
+      aria-labelledby="portfolio-title"
+    >
+      <div className="content-width">
+        <SectionHeading
+          headingId="portfolio-title"
+          title="Portfolio"
+          description="I'm currently updating my portfolio with recent projects. Check back soon to see what North Bound Digital can create for your business."
+        />
+      </div>
     </section>
   );
 }
