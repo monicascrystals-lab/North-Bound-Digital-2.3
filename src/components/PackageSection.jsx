@@ -17,7 +17,6 @@ function PackageCard({ details, mode, onChoose }) {
   const price = pricing[details.name];
   const highlights = [...details.highlights, monthly ? (details.name === "Professional" ? "Highest-priority support" : "Monthly management included") : "Hosting and care available as an option"];
   const features = [...details.features, monthly ? `Monthly management included${details.name === "Essential" ? "" : details.name === "Business" ? ", with priority support" : ", with highest-priority support"}` : "Hosting and care: optional Care Plan"];
-  const cost = `${13} payments: ${money(price.start)} start fee + 12 monthly payments of ${money(price.monthly)} = ${money(price.start + price.monthly * 12)}. After 12 months the website is yours.`;
   return <article className={`package-card${details.badge ? " featured" : ""}`}>
     {details.badge && <span className="package-badge">{details.badge}</span>}
     <div className="package-card-content">
@@ -30,7 +29,7 @@ function PackageCard({ details, mode, onChoose }) {
       <ul className="package-highlights">{highlights.map((item) => <li key={item}>{item}</li>)}</ul>
       <button className="button button-primary package-choose" type="button" onClick={() => onChoose(monthly ? formNames[details.name] : "Once-off website purchase", details.name, monthly ? `${money(price.start)} start fee | ${money(price.monthly)}/month` : `${money(price.once)} once-off`, "ZAR")}>Choose {details.name} <span aria-hidden="true">→</span></button>
       <Expander label="See everything included"><ul className="check-list">{features.map((feature, index) => <li key={`${details.name}-${index}`}>{feature}</li>)}</ul></Expander>
-      {monthly && <Expander label="Cost over 12 months"><p>{cost}</p></Expander>}
+      {monthly && <p>After 12 months the website is yours.</p>}
     </div>
   </article>;
 }
