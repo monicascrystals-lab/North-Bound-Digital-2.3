@@ -21,7 +21,7 @@ function ServiceIcon({ name }) {
   );
 }
 
-function ServicesSection({ currencyCode = "USD" }) {
+function ServicesSection() {
   const [expandedServices, setExpandedServices] = useState([]);
 
   function toggleService(title) {
@@ -87,13 +87,8 @@ function ServicesSection({ currencyCode = "USD" }) {
                             ))}
                           </ul>
                         )}
-                        {(service.priceLine || service.pricingOptions) && (
+                        {(service.priceNote || service.packageLink || service.pricingOptions) && (
                           <div className="service-pricing">
-                            {service.availableSeparately && (
-                              <span className="service-pricing-availability">
-                                Available separately; no website package required.
-                              </span>
-                            )}
                             {service.packageLink && (
                               <a
                                 className="button button-primary service-package-link"
@@ -142,7 +137,7 @@ function ServicesSection({ currencyCode = "USD" }) {
                     aria-controls={detailsId}
                     onClick={() => toggleService(service.title)}
                   >
-                    {expanded ? "Show less" : "Learn more"}
+                    {expanded ? "Show less" : "Show more"}
                     <span className="expand-chevron" aria-hidden="true">⌄</span>
                   </button>
                 </article>

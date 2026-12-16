@@ -1910,6 +1910,16 @@ a:focus-visible {
   margin-top: 38px;
 }
 
+.pricing-subsections .package-expand {
+  font-size: 16px;
+}
+
+#partnership,
+#monthly-management,
+#before-enquire {
+  padding-block: clamp(64px, 7vw, 96px);
+}
+
 .pricing-subsections > section {
   padding: 30px;
   border: 1px solid rgba(21, 50, 74, 0.14);

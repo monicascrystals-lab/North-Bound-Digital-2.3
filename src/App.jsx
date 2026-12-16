@@ -11,6 +11,7 @@ import PrivacyPolicy from "./components/PrivacyPolicy.jsx";
 import ServicesSection from "./components/ServicesSection.jsx";
 import SiteFooter from "./components/SiteFooter.jsx";
 import SiteHeader from "./components/SiteHeader.jsx";
+import SupportServiceTerms from "./components/SupportServiceTerms.jsx";
 import TermsAndConditions from "./components/TermsAndConditions.jsx";
 import WhatsAppButton from "./components/WhatsAppButton.jsx";
 import ThemeToggle from "./components/ThemeToggle.jsx";
@@ -26,6 +27,10 @@ const legalPages = {
     title: "Privacy Policy",
     component: PrivacyPolicy,
   },
+  "#support-and-service-terms": {
+    title: "Support & Service Terms",
+    component: SupportServiceTerms,
+  },
 };
 
 function getLegalPage() {
@@ -40,7 +45,6 @@ function App() {
   });
   const [selectedPackage, setSelectedPackage] = useState("");
   const [selectedPricing, setSelectedPricing] = useState(null);
-  const [currencyCode, setCurrencyCode] = useState("USD");
   const [legalPage, setLegalPage] = useState(getLegalPage);
   const [cookieConsent, setCookieConsent] = useState(getCookieConsent);
   const [cookiePreferencesOpen, setCookiePreferencesOpen] = useState(false);
@@ -117,7 +121,7 @@ function App() {
             ) : (
               <TermsAndConditions />
             )}
-            <a href="#home">Return to Northbound Digital</a>
+            <a href="#home">{legalPage.title === "Support & Service Terms" ? "Back to home" : "Return to Northbound Digital"}</a>
           </div>
         </main>
         <SiteFooter onOpenCookieSettings={() => setCookiePreferencesOpen(true)} />
@@ -141,11 +145,9 @@ function App() {
       <main id="main-content" tabIndex="-1">
         <Hero />
         <AboutSection />
-        <ServicesSection currencyCode={currencyCode} />
+        <ServicesSection />
         <PackageSection
           onChoosePackage={choosePackage}
-          currencyCode={currencyCode}
-          onCurrencyChange={setCurrencyCode}
         />
         <PortfolioSection />
         <ContactSection
@@ -155,7 +157,7 @@ function App() {
             setSelectedPricing(null);
           }}
           selectedPricing={selectedPricing}
-          currencyCode={currencyCode}
+          currencyCode="ZAR"
         />
       </main>
       <SiteFooter onOpenCookieSettings={() => setCookiePreferencesOpen(true)} />

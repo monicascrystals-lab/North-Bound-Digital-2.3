@@ -4,16 +4,13 @@ import MagicBento from "./MagicBento.jsx";
 
 const contactEmail = "studio@northbounddigital.co.za";
 const packageOptions = [
-  "Essential website (up to 3 pages)",
-  "Business website (up to 6 pages)",
-  "Professional website (up to 10 pages)",
-  "Website Redesign",
-  "SEO & Launch Setup",
-  "Website Care & Hosting",
-  "Additional Services",
-  "Logo & Branding",
-  "Custom quote / complex project",
-  "Not sure yet, help me choose",
+  "Monthly website package",
+  "Once-off website purchase",
+  "Website redesign",
+  "Custom quote",
+  "Add-ons",
+  "Logo and branding",
+  "Not sure yet",
 ];
 
 function ContactSection({
@@ -186,8 +183,8 @@ function ContactSection({
             <SectionHeading
               headingId="contact-title"
               kicker="Your next step"
-              title="Let’s move your business forward."
-              description="Tell me a little about your business and what you need. We can take it from there."
+              title="Let's move your business forward."
+              description="Tell us a little about your business and what you need. We'll take it from there."
             />
             <div className="contact-email-block">
               <span>Email</span>
@@ -241,7 +238,7 @@ function ContactSection({
               </label>
             </div>
             <label>
-              What do you need?
+                What do you need?
               <select
                 name="package"
                 value={selectedPackage}
@@ -256,7 +253,7 @@ function ContactSection({
               </select>
             </label>
             <label>
-              Tell me about your project
+              Tell us about your project
               <textarea
                 name="message"
                 placeholder="What are you looking to create?"

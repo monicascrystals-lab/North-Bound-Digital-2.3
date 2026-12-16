@@ -1,6 +1,9 @@
 import LegalDocument from "./LegalDocument.jsx";
 
 const termsMarkdown = String.raw`# TERMS AND CONDITIONS
+
+Related: [Terms and Conditions](#terms-and-conditions) · [Privacy Policy](#privacy-policy) · [Support & Service Terms](#support-and-service-terms)
+
 **North Bound Digital™**
 Operated by **Monica Frances Cruywagen**, a sole proprietor trading as North Bound Digital
 
@@ -8,7 +11,7 @@ Website: **northbounddigital.co.za**
 Email: [**studio@northbounddigital.co.za**](mailto:studio@northbounddigital.co.za)
 Telephone / WhatsApp: **+27 76 611 5666**
 
-**Last updated: 8 December 2026**
+**Last updated: 16 December 2026**
 
 ---
 
@@ -19,7 +22,7 @@ These Terms and Conditions govern:
 - the provision of website design, website development, branding, SEO, maintenance and related digital services by North Bound Digital.
 By accepting a quotation, proposal or invoice, paying a deposit, instructing North Bound Digital to begin work, approving work in writing, or otherwise entering into an agreement for services, the client agrees to the applicable quotation or proposal together with these Terms and Conditions.
 
-Where there is a conflict between these Terms and a specific written quotation or project agreement, the specific written project terms will prevail to the extent of the conflict.
+Where there is a conflict between documents, the order of priority is: (1) your accepted quotation and, for the monthly partnership, your signed Website Partnership Agreement; (2) our Support & Service Terms; (3) these Terms and Conditions. Our Privacy Policy applies to personal information in all cases.
 
 Nothing in these Terms excludes or limits any right, remedy, warranty or obligation that cannot lawfully be excluded under applicable South African law.
 
@@ -64,7 +67,12 @@ North Bound Digital may provide services including:
 - brand identity services;
 - website deployment;
 - hosting or platform configuration assistance;
-- third-party integration assistance; and
+- third-party integration assistance;
+- Google Business Profile setup;
+- business email and Google Workspace setup;
+- domain management;
+- online booking, Google reviews and newsletter integrations;
+- optional Care Plans for websites we have built;
 - other digital services expressly agreed in writing.
 The exact services included in a particular project are determined by the quotation, proposal, package description or other written agreement accepted by the client.
 
@@ -132,7 +140,7 @@ The client may be required to purchase the relevant service directly or reimburs
 
 North Bound Digital is not responsible for later price increases imposed by independent third-party providers.
 
-Any tax legally chargeable will be dealt with in accordance with applicable law and the applicable quotation or invoice.
+North Bound Digital is not currently registered for VAT and no VAT is charged. If North Bound Digital becomes a registered VAT vendor, VAT will be added where the law requires it, after written notice.
 
 ---
 
@@ -153,16 +161,22 @@ Where reasonably possible, a client's domain should be registered in the client'
 
 North Bound Digital is not responsible for loss of a domain caused by a client's failure to renew it, loss of account access, incorrect registration details or the acts or omissions of a domain registrar outside North Bound Digital's control.
 
+Full domain management (registration, renewals and ongoing DNS changes) is an optional add-on. Basic DNS settings needed to keep the website online are part of monthly management.
+
 ---
 
 ## 8. Hosting, Monthly Management and Deployment
-The website packages displayed on the North Bound Digital website are priced with a setup fee and a monthly fee. The monthly fee covers the ongoing website management subscription described on the website and in the accepted quotation. The advertised package subscription has a minimum term of 12 months, as stated on the website. The subscription start date will be stated in the accepted quotation and will ordinarily be the date the website is launched and the included hosting and management begin, unless the quotation states another agreed date. Monthly subscription fees are billed monthly in advance from that start date. The quotation will state the selected package, setup fee, monthly amount, subscription start date, billing frequency and cancellation terms before the client accepts.
+North Bound Digital offers its website packages in two ways.
 
-During an active package subscription, monthly website management includes the services listed for that subscription, which currently include hosting, SSL security, website monitoring, technical maintenance, backups, content and menu updates, special promotions, functionality checks, technical support and domain management. The precise scope and reasonable usage limits for updates and support are those confirmed in the accepted quotation. Work outside that scope, including new features, redesigns, substantial content work or third-party licence charges, may be quoted separately.
+Monthly partnership. The client pays a start fee on signing and then 12 monthly payments starting on the launch date. Hosting and monthly management are included during those 12 months. After the 12th payment, ownership of the website transfers to the client. The terms are set out in the client's signed Website Partnership Agreement.
 
-Website Care and Managed Hosting may also be purchased separately where offered. Their inclusions, fees, term and billing arrangements are those set out in the applicable quotation or service agreement. A standalone service does not automatically include every feature of a website package subscription.
+Once-off purchase. The client pays the package price once-off, in two instalments (section 9), and owns the website from launch once paid in full. Hosting and monthly management are not included and may be added through the optional Care Plan.
 
-Domain connection and SSL/HTTPS setup are included in website packages as described on the website. Domain registration and renewal fees, and third-party subscriptions or service charges, remain excluded unless the accepted quotation expressly includes them.
+Monthly management. During the 12-month partnership, monthly management includes hosting, SSL security, uptime monitoring, weekly backups, technical maintenance and bug fixes, regular checks of forms, links and key functionality, technical support, and content updates within the monthly allowance for the selected package: 2 requests (Essential), 4 (Business) or 6 (Professional). Unused requests do not carry over to the next month. Support levels, support hours, response times and backups are set out in our Support & Service Terms. Work outside this scope, including new pages, features, redesigns, substantial content work, third-party licence charges and email accounts, is quoted separately.
+
+Care Plan. After the 12-month partnership, or for a once-off purchase, the client may choose an optional Care Plan (hosting, maintenance and support) for websites built by North Bound Digital. The Care Plan fee is stated on our website and in the client's agreement or quotation. It is billed monthly in advance, may be cancelled on 30 days' written notice, and does not affect ownership of the website. Care is not offered for websites that North Bound Digital did not build.
+
+Domain connection and SSL/HTTPS setup are included in website packages. Domain registration and renewal fees, and third-party subscriptions or service charges, remain excluded unless the accepted quotation expressly includes them.
 
 North Bound Digital may assist the client with selecting, configuring or connecting a suitable hosting or deployment provider. Hosting and other third-party services remain subject to provider terms, availability and price changes.
 
@@ -181,21 +195,19 @@ except to the extent that the problem was directly caused by North Bound Digital
 ---
 
 ## 9. Payment
-Unless otherwise stated in the accepted quotation:
+Monthly partnership. The start fee is payable on signing, before work begins. The 12 monthly payments begin on the launch date and are billed monthly in advance by debit order, recurring card payment or EFT. If the client delays launch for more than 60 days (section 16), the monthly payments begin on day 61. If a payment is late, the client has 30 calendar days' grace. If an amount is still unpaid 60 days after its due date, North Bound Digital may suspend hosting, maintenance and support after written notice, as set out in the Website Partnership Agreement.
 
-- **50% of the website setup fee is payable as a deposit before work begins; and**
-- **the remaining 50% of the setup fee is payable before the final website is launched, transferred or handed over.**
+Once-off purchase. Unless the accepted quotation says otherwise, 50% of the package price is payable as a deposit before work begins, and the remaining 50% is payable before the website is launched, transferred or handed over. North Bound Digital may delay commencement until the deposit has cleared.
 
-The monthly subscription fee is separate from the setup fee and is billed monthly in advance from the subscription start date stated in the accepted quotation. A website package subscription runs for the minimum 12-month term described in section 8. A client may request cancellation in writing by email to studio@northbounddigital.co.za. For a consumer agreement governed by the Consumer Protection Act, the consumer may cancel a fixed-term agreement early on 20 business days’ written or other recorded notice; a reasonable cancellation penalty may be charged only where permitted by law. At the end of the fixed term, the subscription will continue month-to-month unless the client directs North Bound Digital to end it on the expiry date or agrees to a further fixed term. Any notice, renewal or cancellation rights required by law will apply. The quotation will disclose any cancellation charge that may apply.
-North Bound Digital may delay commencement until the deposit has cleared.
+Care Plan. The Care Plan fee is billed monthly in advance and runs month to month.
+
+Cancellation. A client may cancel the monthly partnership by giving 20 business days' written or other recorded notice to studio@northbounddigital.co.za. Monthly fees remain payable until the cancellation takes effect, and the cancellation charge set out in the Website Partnership Agreement applies. For a consumer agreement governed by the Consumer Protection Act, a reasonable cancellation penalty may be charged only where permitted by law. The monthly partnership does not renew automatically. At the end of the 12 months the website becomes the client's and the client chooses whether to take the optional Care Plan or move the website elsewhere. North Bound Digital will notify the client between 40 and 80 business days before the 12 months end.
+
+Withholding. For a once-off purchase, final source files, account transfers, deployment, website launch and transfer of agreed intellectual-property rights may be withheld until all amounts properly due have been paid in full. For the monthly partnership, the website launches once the client has approved it and the start fee has been paid, and ownership transfers as set out in section 19.
 
 Where work is divided into milestones, different payment arrangements may be specified in the quotation.
 
-Final source files, account transfers, deployment, website launch and transfer of agreed intellectual-property rights may be withheld until all amounts properly due have been paid in full.
-
-Payments may be accepted through EFT, Wise, Stripe or another agreed payment method.
-
-Currency-conversion charges, international transfer charges or payment-provider fees will be dealt with as specified in the quotation or invoice.
+Payment methods. Payments may be made by EFT, debit order, recurring card payment or another agreed payment method. Currency-conversion charges, international transfer charges or payment-provider fees are dealt with as specified in the quotation or invoice.
 
 ---
 
@@ -210,9 +222,13 @@ When payment is received, work will resume when North Bound Digital has reasonab
 
 Nothing in this clause permits North Bound Digital to withhold something where doing so would be prohibited by applicable law.
 
+For monthly payments under the Website Partnership Agreement, the grace period and suspension rules in section 9 and in that agreement apply.
+
 ---
 
 ## 11. Deposits, Cancellation and Refunds
+For the monthly partnership, cancellation is governed by the Website Partnership Agreement. Before development starts, the client receives a refund less third-party costs already paid. After development starts but before launch, the client pays for the work done to date, less amounts already paid. After launch, a cancellation charge based on the months paid applies. The rest of this section applies to once-off purchases and other services.
+
 The initial deposit reserves project capacity and authorises North Bound Digital to begin preparing for and performing the agreed services.
 
 The deposit is not automatically forfeited merely because a project is cancelled.
@@ -323,6 +339,8 @@ The original completion estimate may therefore change.
 
 Where prolonged inactivity creates substantial additional administration, rework, technical updating or remobilisation, North Bound Digital may quote separately for that additional work before proceeding.
 
+For the monthly partnership, if the client delays launch for more than 60 days by not supplying content, feedback or approvals, the 12 monthly payments start on day 61, as set out in the Website Partnership Agreement.
+
 ---
 
 ## 17. Project Timelines
@@ -382,7 +400,7 @@ The client retains ownership of material owned by the client before it was suppl
 - other original content.
 
 ### Custom work created for the client
-After full payment of all amounts properly due, the client will own the final approved custom website design, logo and custom brand artwork specifically created by North Bound Digital for that client, subject to third-party licence restrictions and North Bound Digital's retained materials described below.
+After full payment of all amounts due, the client will own the final approved custom website design, source code and deliverables created specifically for that client, including any logo or custom brand artwork we created, subject to third-party licence restrictions and North Bound Digital's retained materials. For the monthly partnership, ownership transfers when the 12th monthly payment has been made, or when an early cancellation charge has been paid in full. For a once-off purchase, ownership transfers on launch once the price is paid in full. After transfer we hand over the files and source code, and may transfer the website's code repository to an account the client nominates.
 
 ### North Bound Digital retained materials
 North Bound Digital retains ownership of pre-existing and reusable intellectual property including:
@@ -399,7 +417,7 @@ North Bound Digital retains ownership of pre-existing and reusable intellectual 
 - tools;
 - know-how; and
 - materials independently developed outside the specific client project.
-The client receives the rights reasonably necessary to use the completed website or deliverable as contemplated by the project.
+The client receives a perpetual, non-exclusive licence to use any retained materials built into the website as part of the website, including to maintain, modify, host and move it. North Bound Digital will not use its ownership of retained materials to stop the client operating the website. The client may not sell or distribute retained materials separately from the website.
 
 ### Third-party assets
 Third-party software, fonts, plugins, images, libraries, stock media and similar assets remain subject to their applicable licences and ownership terms.
@@ -422,6 +440,8 @@ North Bound Digital will not knowingly publish confidential information for prom
 A client requiring confidentiality should notify North Bound Digital in writing.
 
 Where appropriate, North Bound Digital may request permission before publication as a professional courtesy.
+
+North Bound Digital may include a discreet 'Designed by North Bound Digital' credit in the website footer. After ownership transfers, the client may ask for it to be removed.
 
 ---
 
@@ -468,7 +488,7 @@ Where a third-party platform changes or discontinues a service after project com
 ---
 
 ## 23. Maintenance and Post-Launch Work
-The monthly management included with an active website package subscription, and the separately offered Website Care service, are governed by section 8 and the accepted quotation. They continue only while the relevant subscription or service agreement remains active and paid.
+The monthly management included during the 12-month partnership, and the optional Care Plan, are governed by section 8, our Support & Service Terms and the client's agreement or quotation. They continue only while the relevant subscription or plan remains active and paid.
 
 After included package support ends or a maintenance service expires, completion of the website does not include indefinite future maintenance. Unless included in an active service agreement, ongoing services such as:
 
@@ -488,7 +508,7 @@ may be quoted separately.
 ## 24. Backups and Handover
 Before handover, North Bound Digital will take reasonable care in handling project files in its possession.
 
-While a package management subscription or other service that includes backups is active, North Bound Digital will provide the backup service described in the accepted quotation. Once that service ends or the website is transferred to another provider, the client is responsible for arranging ongoing backups.
+While monthly management or a Care Plan is active, North Bound Digital makes weekly backups of the website, keeps them for 4 weeks and restores a backup on request. Once that service ends or the website is moved to another provider, the client is responsible for arranging backups.
 
 North Bound Digital does not guarantee indefinite storage of client project files after completion.
 
@@ -525,7 +545,7 @@ Nothing in the following clause excludes or limits liability or consumer rights 
 ## 27. Limitation of Liability
 To the maximum extent permitted by applicable law, North Bound Digital will not be liable for indirect, consequential or purely economic losses arising from events outside its reasonable control, including loss of profit, loss of opportunity, loss of expected revenue or loss caused by independent third-party services.
 
-Where liability may lawfully be limited, North Bound Digital's aggregate liability arising from a particular project will ordinarily not exceed the amount actually paid to North Bound Digital for the services giving rise to the claim.
+Where liability may lawfully be limited, North Bound Digital's total liability is limited to the fees the client paid in the 12 months before the claim arose (for a once-off purchase, the amount paid for the services giving rise to the claim).
 
 This limitation does not apply:
 
@@ -577,6 +597,8 @@ Where North Bound Digital acts as an operator for purposes of POPIA:
 Where North Bound Digital has reasonable grounds to believe that personal information processed on behalf of the client has been accessed or acquired by an unauthorised person, North Bound Digital will notify the client as required by applicable law.
 
 The client remains responsible for determining the lawful purposes and legal basis for personal information collected through the client's website or business systems unless otherwise expressly agreed.
+
+For the monthly partnership, the data-protection terms in the client's Website Partnership Agreement are the additional written terms referred to above.
 
 ---
 

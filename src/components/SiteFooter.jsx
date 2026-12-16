@@ -17,6 +17,7 @@ function SiteFooter({ onOpenCookieSettings }) {
           <a href="#privacy-policy">
             Privacy Policy
           </a>
+          <a href="#support-and-service-terms">Support &amp; Service Terms</a>
           <button className="footer-cookie-settings" type="button" onClick={onOpenCookieSettings}>
             Cookie settings
           </button>

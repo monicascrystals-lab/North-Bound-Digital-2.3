@@ -1,6 +1,9 @@
 import LegalDocument from "./LegalDocument.jsx";
 
 const privacyPolicyMarkdown = String.raw`# PRIVACY POLICY
+
+Related: [Terms and Conditions](#terms-and-conditions) · [Privacy Policy](#privacy-policy) · [Support & Service Terms](#support-and-service-terms)
+
 **North Bound Digital™**
 Operated by Monica Frances Cruywagen, a sole proprietor trading as North Bound Digital
 
@@ -8,7 +11,7 @@ Website: northbounddigital.co.za
 Email: studio@northbounddigital.co.za
 Telephone / WhatsApp: +27 76 611 5666
 
-Last updated: 8 December 2026
+Last updated: 16 December 2026
 
 ## 1. Introduction
 North Bound Digital respects your privacy and is committed to protecting personal information processed in connection with its website and services.
@@ -23,7 +26,7 @@ This Privacy Policy explains how North Bound Digital may collect, use, store, sh
 
 North Bound Digital processes personal information in accordance with applicable South African law, including the Protection of Personal Information Act 4 of 2013 ("POPIA").
 
-This Privacy Policy should be read together with North Bound Digital's Terms and Conditions where applicable.
+This Privacy Policy covers personal information we collect through our own website and enquiries. It should be read together with our Terms and Conditions and our Support & Service Terms. If you are a client, your signed Website Partnership Agreement also applies, and where we process personal information on your behalf, the data-protection terms in that agreement apply as well. If there is a conflict about the services we provide, the order of priority is: (1) your accepted quotation and signed agreement, (2) the Support & Service Terms, (3) the Terms and Conditions.
 
 ## 2. Responsible Party
 For purposes of POPIA, the responsible party is:
@@ -94,7 +97,8 @@ This may include:
 - invoice details;
 - payment status;
 - transaction references;
-- payment dates; and
+- payment dates;
+- bank account details supplied for a debit order, where the client chooses that method; and
 - limited payment-related information supplied by payment processors.
 
 North Bound Digital does not intend to store complete bank-card details directly.
@@ -251,6 +255,8 @@ North Bound Digital may require the client to enter into additional data-process
 
 Clients are responsible for providing their own website visitors and customers with an appropriate privacy notice where legally required.
 
+Where we process personal information on a client's behalf, the terms in the client's signed agreement apply, including our duties to keep it confidential and secure, to tell the client if there is a security compromise, and to return or delete it when the agreement ends.
+
 ## 14. Operators, Contractors and Service Providers
 North Bound Digital may use third-party service providers to assist in providing its services.
 
@@ -273,11 +279,7 @@ North Bound Digital will take reasonable steps to use reputable service provider
 Third-party providers may process information according to their own privacy policies and contractual terms.
 
 ## 15. Payment Processing
-North Bound Digital may accept payment using methods including:
-- electronic funds transfer (EFT);
-- Yoco;
-- Wise; or
-- another agreed payment method.
+We accept payment by electronic funds transfer (EFT), debit order, recurring card payment or another agreed payment method, which may be processed through providers such as Yoco or Wise. If a client chooses debit order, we collect the bank details needed for the debit order mandate and store them securely.
 
 Where an external payment provider is used, payment information may be processed directly by that provider.
 
@@ -361,6 +363,8 @@ Factors affecting retention periods may include:
 
 When information is no longer reasonably required, North Bound Digital may securely delete, destroy or de-identify it where appropriate.
 
+When a client agreement ends, we will, on request, return or delete the personal information we processed for that client, except where we must keep it by law, for example accounting and tax records.
+
 ## 19. International Transfers of Personal Information
 Some service providers used by North Bound Digital may store or process information outside South Africa.
 
@@ -388,6 +392,8 @@ Marketing messages will include a reasonable method to:
 - object to further marketing.
 
 Choosing not to receive marketing communications will not prevent North Bound Digital from sending necessary communications concerning an existing project, transaction or client relationship.
+
+Where we set up a newsletter signup on a client's website, the client is responsible for the emails sent and for complying with the law on direct marketing.
 
 ## 21. Social Media and External Links
 The North Bound Digital website may contain links to:

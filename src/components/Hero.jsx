@@ -44,6 +44,7 @@ function Hero() {
           <p className="hero-description reveal reveal-late">
             SEO-ready websites designed to help small businesses build trust, get found on Google and generate more enquiries.
           </p>
+          <p className="hero-description reveal reveal-late">Get a professional website from about R17 a day. No VAT charged.</p>
         </div>
       </div>
     </section>

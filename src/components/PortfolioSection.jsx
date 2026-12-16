@@ -249,7 +249,7 @@ function PortfolioSection() {
         <SectionHeading
           headingId="portfolio-title"
           title="Portfolio"
-          description="I'm currently updating my portfolio with recent projects. Check back soon to see what North Bound Digital can create for your business."
+          description="We're currently updating our portfolio with recent projects. Check back soon to see what North Bound Digital can create for your business."
         />
       </div>
     </section>
