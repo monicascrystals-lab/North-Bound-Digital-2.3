@@ -1,4 +1,4 @@
-export const GA_MEASUREMENT_ID = "G-F4W3WS6N24";
+export const GA_MEASUREMENT_ID = "G-T7BKT7RJWM";
 
 function ensureGtag() {
   window.dataLayer = window.dataLayer || [];
